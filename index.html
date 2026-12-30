@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Ariyan Brother!</title>
+  <style>
+    /* Rose-gold & Pink Kawaii Theme Tokens */
+    :root {
+      --bg-pink: #ffe6f0;
+      --rose-gold: #e08fa5;
+      --card-bg: #fff9fb;
+      --border-pink: #f6b8cc;
+      --text-dark: #4a2c38;
+      --accent: #ff5c8d;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #fff0f6, #ffd6e7 65%, #f8c4d9);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      padding: 16px;
+    }
+
+    /* Retro Desktop Window Styling */
+    .window {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card-bg);
+      border: 3px solid var(--border-pink);
+      border-radius: 22px;
+      box-shadow: 0 18px 40px rgba(255, 92, 141, 0.22);
+      overflow: hidden;
+      position: relative;
+      z-index: 2;
+    }
+
+    .titlebar {
+      background: linear-gradient(90deg, #ff9ebb, #f4a8c0);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .titlebar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .music-btn {
+      background: rgba(255, 255, 255, 0.28);
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      color: #fff;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .music-btn:hover {
+      background: rgba(255, 255, 255, 0.42);
+    }
+
+    .music-btn.playing {
+      background: #fff;
+      color: var(--accent);
+      animation: pulseSoft 1.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    /* Progress Indicator Dots */
+    .progress-bar {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px 0;
+      background: var(--card-bg);
+    }
+
+    .progress-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #f6d1de;
+      transition: all 0.25s ease;
+    }
+
+    .progress-dot.active {
+      width: 24px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff5c8d, #e08fa5);
+    }
+
+    .progress-dot.done {
+      background: #ff9ebb;
+    }
+
+    /* Screen Transitions */
+    .screen {
+      display: none;
+      padding: 20px 20px 24px;
+      text-align: center;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .badge {
+      display: inline-block;
+      background: #ffe0ea;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      margin: 6px 0 10px;
+      font-size: 22px;
+    }
+
+    p {
+      margin: 0 0 14px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* Screen 1: PIN Keypad */
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 12px 0 14px;
+    }
+
+    .pin-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: transparent;
+      transition: 0.2s;
+    }
+
+    .pin-dot.filled {
+      background: var(--accent);
+      transform: scale(1.1);
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 260px;
+      margin: 0 auto 10px;
+    }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.2s;
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    .key {
+      background: #fff;
+      border: 2px solid var(--border-pink);
+      color: var(--text-dark);
+      font-size: 18px;
+    }
+
+    .key:hover {
+      background: #ffe8f0;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff5c8d, #e08fa5);
+      color: #fff;
+      font-size: 14px;
+      padding: 12px 18px;
+    }
+
+    .btn-secondary {
+      background: #ffe3ec;
+      color: var(--accent);
+      font-size: 14px;
+      padding: 12px 18px;
+    }
+
+    .error-msg {
+      color: #d62857;
+      font-size: 13px;
+      min-height: 20px;
+      font-weight: 600;
+    }
+
+    .row-btns {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    /* Shake Animation on Wrong PIN */
+    .shake {
+      animation: shakeX 0.4s ease;
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    /* Kawaii SVG Cartoon Animations */
+    .mascot-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 4px auto 8px;
+    }
+
+    .teddy-float {
+      animation: gentleBob 2.8s ease-in-out infinite;
+    }
+
+    .bunny-bounce {
+      animation: gentleBob 2.2s ease-in-out infinite;
+    }
+
+    .eye-blink {
+      transform-origin: center;
+      animation: blinkAnim 4s ease-in-out infinite;
+    }
+
+    @keyframes blinkAnim {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+
+    .wave-paw {
+      transform-origin: 66px 60px;
+      animation: waveAnim 1.8s ease-in-out infinite;
+    }
+
+    @keyframes waveAnim {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-22deg); }
+    }
+
+    .mini-heart {
+      animation: floatHeart 2.4s ease-in-out infinite;
+    }
+
+    .mini-heart.h3 {
+      animation-delay: 0.9s;
+    }
+
+    @keyframes floatHeart {
+      0%, 100% { transform: translateY(0); opacity: 0.85; }
+      50% { transform: translateY(-6px); opacity: 1; }
+    }
+
+    /* Screen 3: Balloon Pop Mini-Game */
+    .balloon-arena {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin: 14px 0 10px;
+      min-height: 112px;
+      align-items: center;
+    }
+
+    .game-balloon {
+      position: relative;
+      width: 62px;
+      height: 78px;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.25s ease;
+      animation: gentleBob 2.6s ease-in-out infinite;
+    }
+
+    .game-balloon:nth-child(2) { animation-delay: 0.4s; }
+    .game-balloon:nth-child(3) { animation-delay: 0.9s; }
+    .game-balloon:nth-child(4) { animation-delay: 1.3s; }
+    .game-balloon:nth-child(5) { animation-delay: 0.7s; }
+
+    .game-balloon:hover {
+      transform: scale(1.12);
+    }
+
+    .game-balloon.popped {
+      transform: scale(1.35);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .pop-counter {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .pop-message-box {
+      background: #fff;
+      border: 2px dashed var(--rose-gold);
+      border-radius: 16px;
+      padding: 12px 14px;
+      min-height: 54px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dark);
+    }
+
+    /* Screen 4: Interactive 3D Flip Cards */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+      perspective: 900px;
+    }
+
+    @media (max-width: 400px) {
+      .flip-grid {
+        grid-template-columns: 1fr;
+      }
+      .flip-card {
+        height: 112px;
+      }
+    }
+
+    .flip-card {
+      height: 148px;
+      cursor: pointer;
+      perspective: 900px;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 16px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 2px solid var(--border-pink);
+    }
+
+    .flip-front {
+      background: linear-gradient(145deg, #fff, #ffe9f1);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .flip-back {
+      background: linear-gradient(145deg, #ff9ebb, #ff5c8d);
+      color: #fff;
+      transform: rotateY(180deg);
+      font-size: 12px;
+      line-height: 1.4;
+      border-color: #ff5c8d;
+    }
+
+    .flip-back strong {
+      font-size: 13px;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    /* Screen 5: Cake & Candles */
+    .cake-box {
+      background: #fff;
+      border: 2px solid var(--border-pink);
+      border-radius: 18px;
+      padding: 16px 14px;
+      margin: 12px 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .flame {
+      transform-origin: center bottom;
+      animation: flicker 0.55s ease-in-out infinite alternate;
+    }
+
+    @keyframes flicker {
+      from { transform: scale(1) rotate(-3deg); opacity: 0.95; }
+      to { transform: scale(1.1) rotate(3deg); opacity: 1; }
+    }
+
+    .smoke-puff {
+      opacity: 0;
+    }
+
+    .cake-svg.blown .flame {
+      opacity: 0;
+      animation: none;
+    }
+
+    .cake-svg.blown .smoke-puff {
+      animation: puffUp 1.4s ease-out forwards;
+    }
+
+    .cake-svg.blown .smoke-puff.p2 { animation-delay: 0.15s; }
+    .cake-svg.blown .smoke-puff.p3 { animation-delay: 0.3s; }
+
+    @keyframes puffUp {
+      0% { opacity: 0.7; transform: translateY(0) scale(0.6); }
+      100% { opacity: 0; transform: translateY(-24px) scale(1.4); }
+    }
+
+    /* Secret Wish Star Lantern */
+    .wish-form {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .wish-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--border-pink);
+      background: #fff;
+      color: var(--text-dark);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .wish-input:focus {
+      border-color: var(--accent);
+    }
+
+    .floating-lantern {
+      position: fixed;
+      bottom: 24%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #fff3b0, #ffd166);
+      color: #5c3a21;
+      border: 2px solid #ff9f1c;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 0 24px rgba(255, 193, 7, 0.8);
+      z-index: 50;
+      pointer-events: none;
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      animation: lanternFloat 3.4s ease-out forwards;
+    }
+
+    @keyframes lanternFloat {
+      0% { transform: translate(-50%, 20px) scale(0.8); opacity: 0; }
+      15% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      100% { transform: translate(-50%, -75vh) scale(0.55); opacity: 0; }
+    }
+
+    /* Screen 6: Letter */
+    .letter-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .letter-header h2 {
+      margin: 0;
+      font-size: 20px;
+      text-align: left;
+    }
+
+    .letter-box {
+      background: #fff;
+      border: 2px solid var(--border-pink);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: left;
+      min-height: 150px;
+      font-size: 14px;
+      line-height: 1.7;
+      white-space: pre-line;
+    }
+
+    /* Confetti Overlay Canvas */
+    canvas#confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Background Floating Balloons & Sparkles */
+    .bg-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -120px;
+      width: 44px;
+      height: 54px;
+      border-radius: 50% 50% 45% 45%;
+      opacity: 0.72;
+      animation: floatUp linear infinite;
+    }
+
+    .balloon::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 100%;
+      width: 1.5px;
+      height: 36px;
+      background: rgba(224, 143, 165, 0.55);
+      transform: translateX(-50%);
+    }
+
+    .balloon::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 9px;
+      height: 14px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      transform: rotate(20deg);
+    }
+
+    .b1 { left: 6%; background: #ff9ebb; animation-duration: 14s; animation-delay: 0s; }
+    .b2 { left: 22%; background: #ffd6a5; animation-duration: 17s; animation-delay: 3s; width: 36px; height: 44px; }
+    .b3 { left: 76%; background: #caffbf; animation-duration: 15s; animation-delay: 1.5s; width: 38px; height: 46px; }
+    .b4 { left: 89%; background: #ffc6ff; animation-duration: 18s; animation-delay: 4s; }
+    .b5 { left: 48%; background: #a0c4ff; animation-duration: 20s; animation-delay: 6s; width: 34px; height: 42px; }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) translateX(0) rotate(-3deg); opacity: 0; }
+      10% { opacity: 0.75; }
+      50% { transform: translateY(-55vh) translateX(14px) rotate(4deg); }
+      90% { opacity: 0.75; }
+      100% { transform: translateY(-120vh) translateX(-10px) rotate(-3deg); opacity: 0; }
+    }
+
+    .sparkle {
+      position: absolute;
+      font-size: 18px;
+      animation: twinkle 2.8s ease-in-out infinite;
+    }
+
+    .s1 { top: 10%; left: 12%; animation-delay: 0s; }
+    .s2 { top: 18%; right: 10%; animation-delay: 0.7s; font-size: 22px; }
+    .s3 { top: 52%; left: 6%; animation-delay: 1.2s; font-size: 15px; }
+    .s4 { bottom: 20%; right: 8%; animation-delay: 0.4s; }
+    .s5 { bottom: 12%; left: 18%; animation-delay: 1.8s; font-size: 20px; }
+    .s6 { top: 32%; right: 18%; animation-delay: 2.1s; font-size: 14px; }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.8) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.25) rotate(18deg); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating Pastel Balloons & Sparkles -->
+  <div class="bg-decor" aria-hidden="true">
+    <div class="balloon b1"></div>
+    <div class="balloon b2"></div>
+    <div class="balloon b3"></div>
+    <div class="balloon b4"></div>
+    <div class="balloon b5"></div>
+    <span class="sparkle s1">✨</span>
+    <span class="sparkle s2">💖</span>
+    <span class="sparkle s3">⭐</span>
+    <span class="sparkle s4">✨</span>
+    <span class="sparkle s5">🌸</span>
+    <span class="sparkle s6">⭐</span>
+  </div>
+
+  <canvas id="confetti"></canvas>
+
+  <div class="window">
+    <div class="titlebar">
+      <div class="dots">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      </div>
+      <span>birthday_for_ariyan.exe</span>
+      <div class="titlebar-right">
+        <button class="music-btn" id="music-toggle" type="button" title="Toggle Birthday Music Box">🎵 Play</button>
+      </div>
+    </div>
+
+    <!-- Step Progress Indicator Dots -->
+    <div class="progress-bar" id="progress-bar" aria-label="Progress">
+      <span class="progress-dot active"></span>
+      <span class="progress-dot"></span>
+      <span class="progress-dot"></span>
+      <span class="progress-dot"></span>
+      <span class="progress-dot"></span>
+      <span class="progress-dot"></span>
+    </div>
+
+    <!-- Screen 1: PIN Lock -->
+    <section class="screen active" id="screen-lock">
+      <div class="badge">LOCKED SURPRISE</div>
+      <div class="mascot-wrap">
+        <!-- Cute Blinking Teddy Bear SVG -->
+        <svg class="teddy-float" width="110" height="96" viewBox="0 0 110 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="30" cy="24" r="12" fill="#d49b76" stroke="#8a5a44" stroke-width="2.5"/>
+          <circle cx="30" cy="24" r="6" fill="#f7c6d4"/>
+          <circle cx="80" cy="24" r="12" fill="#d49b76" stroke="#8a5a44" stroke-width="2.5"/>
+          <circle cx="80" cy="24" r="6" fill="#f7c6d4"/>
+          <ellipse cx="55" cy="48" rx="30" ry="26" fill="#e6b08a" stroke="#8a5a44" stroke-width="2.5"/>
+          <g class="eye-blink">
+            <circle cx="44" cy="45" r="3.4" fill="#4a2c38"/>
+            <circle cx="43" cy="43.8" r="1.2" fill="#fff"/>
+          </g>
+          <g class="eye-blink">
+            <circle cx="66" cy="45" r="3.4" fill="#4a2c38"/>
+            <circle cx="65" cy="43.8" r="1.2" fill="#fff"/>
+          </g>
+          <ellipse cx="35" cy="52" rx="5.5" ry="3" fill="#ff9ebb" opacity="0.8"/>
+          <ellipse cx="75" cy="52" rx="5.5" ry="3" fill="#ff9ebb" opacity="0.8"/>
+          <ellipse cx="55" cy="55" rx="10" ry="8" fill="#fff5ee"/>
+          <circle cx="55" cy="52" r="3" fill="#6b3e2e"/>
+          <path d="M51 58 Q55 62 59 58" stroke="#6b3e2e" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <path d="M55 76 C50 71 42 73 43 79 C44 85 55 91 55 91 C55 91 66 85 67 79 C68 73 60 71 55 76 Z" fill="#ff5c8d" stroke="#d64a79" stroke-width="2"/>
+        </svg>
+      </div>
+      <h2>Unlock Your Surprise</h2>
+      <p>Ariyan Brother-এর জন্য ৪-ডিজিট কোড দিন (Hint: Jan 1 → <b>0101</b>)</p>
+
+      <div class="pin-dots" id="pin-dots">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+
+      <div class="error-msg" id="error-msg"></div>
+
+      <div class="keypad">
+        <button class="key" data-num="1">1</button>
+        <button class="key" data-num="2">2</button>
+        <button class="key" data-num="3">3</button>
+        <button class="key" data-num="4">4</button>
+        <button class="key" data-num="5">5</button>
+        <button class="key" data-num="6">6</button>
+        <button class="key" data-num="7">7</button>
+        <button class="key" data-num="8">8</button>
+        <button class="key" data-num="9">9</button>
+        <button class="key" id="btn-clear">C</button>
+        <button class="key" data-num="0">0</button>
+        <button class="key" id="btn-back">⌫</button>
+      </div>
+    </section>
+
+    <!-- Screen 2: Intro Prompt -->
+    <section class="screen" id="screen-intro">
+      <div class="badge">SPECIAL DELIVERY</div>
+      <h2>Little Surprise for Ariyan!</h2>
+      <p>Are you ready to open your birthday surprise, brother?</p>
+
+      <!-- Bouncing Kawaii Bunny Holding Heart Balloon SVG -->
+      <div class="mascot-wrap">
+        <svg class="bunny-bounce" width="140" height="125" viewBox="0 0 140 125" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M108 42 Q102 68 94 86" stroke="#d989a6" stroke-width="2" fill="none"/>
+          <path d="M108 24 C108 16 96 14 96 24 C96 32 108 40 108 42 C108 40 120 32 120 24 C120 14 108 16 108 24 Z" fill="#ff5c8d" stroke="#d64a79" stroke-width="2"/>
+          <circle cx="102" cy="21" r="2.2" fill="rgba(255,255,255,0.65)"/>
+          <text class="mini-heart" x="18" y="34" font-size="16">💖</text>
+          <text class="mini-heart h3" x="18" y="64" font-size="12">✨</text>
+          <ellipse cx="48" cy="34" rx="10" ry="24" transform="rotate(-12 48 34)" fill="#fff" stroke="#d989a6" stroke-width="2.5"/>
+          <ellipse cx="48" cy="36" rx="5" ry="15" transform="rotate(-12 48 36)" fill="#ffc8dd"/>
+          <ellipse cx="82" cy="34" rx="10" ry="24" transform="rotate(12 82 34)" fill="#fff" stroke="#d989a6" stroke-width="2.5"/>
+          <ellipse cx="82" cy="36" rx="5" ry="15" transform="rotate(12 82 36)" fill="#ffc8dd"/>
+          <ellipse cx="65" cy="68" rx="30" ry="25" fill="#fff" stroke="#d989a6" stroke-width="2.5"/>
+          <g class="eye-blink">
+            <circle cx="53" cy="65" r="3.6" fill="#4a2c38"/>
+            <circle cx="52" cy="63.8" r="1.2" fill="#fff"/>
+          </g>
+          <g class="eye-blink">
+            <circle cx="77" cy="65" r="3.6" fill="#4a2c38"/>
+            <circle cx="76" cy="63.8" r="1.2" fill="#fff"/>
+          </g>
+          <ellipse cx="45" cy="72" rx="5.5" ry="3" fill="#ff9ebb" opacity="0.8"/>
+          <ellipse cx="85" cy="72" rx="5.5" ry="3" fill="#ff9ebb" opacity="0.8"/>
+          <path d="M60 73 Q65 78 70 73" stroke="#8a5a44" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <ellipse cx="65" cy="101" rx="22" ry="16" fill="#fff" stroke="#d989a6" stroke-width="2.5"/>
+          <circle cx="46" cy="96" r="7" fill="#fff" stroke="#d989a6" stroke-width="2.2"/>
+          <circle cx="92" cy="86" r="7" fill="#fff" stroke="#d989a6" stroke-width="2.2"/>
+        </svg>
+      </div>
+
+      <div class="row-btns">
+        <button class="btn-primary" onclick="goTo('screen-balloons')">YES, SHOW ME!</button>
+        <button class="btn-secondary" id="btn-nope">NOPE</button>
+      </div>
+    </section>
+
+    <!-- Screen 3: Balloon Pop Mini-Game -->
+    <section class="screen" id="screen-balloons">
+      <div class="badge">BALLOON POP GAME</div>
+      <h2>Pop All 5 Balloons!</h2>
+      <p>প্রতিটা বেলুনে ক্লিক করো আর Ariyan-এর জন্য একটা মিষ্টি মেসেজ দেখো।</p>
+      <div class="pop-counter" id="pop-counter">0 / 5 popped</div>
+
+      <div class="balloon-arena" id="balloon-arena">
+        <div class="game-balloon" data-idx="0" onclick="popBalloon(0, this)">
+          <svg viewBox="0 0 64 82" width="100%" height="100%">
+            <path d="M32 62 Q28 72 34 80" stroke="#e08fa5" stroke-width="2" fill="none"/>
+            <ellipse cx="32" cy="30" rx="26" ry="28" fill="#ff5c8d" stroke="#d64a79" stroke-width="2"/>
+            <ellipse cx="22" cy="19" rx="5" ry="9" transform="rotate(20 22 19)" fill="rgba(255,255,255,0.45)"/>
+            <text x="32" y="36" text-anchor="middle" fill="#fff" font-size="18" font-weight="800">1</text>
+          </svg>
+        </div>
+        <div class="game-balloon" data-idx="1" onclick="popBalloon(1, this)">
+          <svg viewBox="0 0 64 82" width="100%" height="100%">
+            <path d="M32 62 Q36 72 30 80" stroke="#e08fa5" stroke-width="2" fill="none"/>
+            <ellipse cx="32" cy="30" rx="26" ry="28" fill="#ffd166" stroke="#e09f3e" stroke-width="2"/>
+            <ellipse cx="22" cy="19" rx="5" ry="9" transform="rotate(20 22 19)" fill="rgba(255,255,255,0.45)"/>
+            <text x="32" y="36" text-anchor="middle" fill="#6b4226" font-size="18" font-weight="800">2</text>
+          </svg>
+        </div>
+        <div class="game-balloon" data-idx="2" onclick="popBalloon(2, this)">
+          <svg viewBox="0 0 64 82" width="100%" height="100%">
+            <path d="M32 62 Q28 72 34 80" stroke="#e08fa5" stroke-width="2" fill="none"/>
+            <ellipse cx="32" cy="30" rx="26" ry="28" fill="#a0c4ff" stroke="#5e8cd6" stroke-width="2"/>
+            <ellipse cx="22" cy="19" rx="5" ry="9" transform="rotate(20 22 19)" fill="rgba(255,255,255,0.45)"/>
+            <text x="32" y="36" text-anchor="middle" fill="#fff" font-size="18" font-weight="800">3</text>
+          </svg>
+        </div>
+        <div class="game-balloon" data-idx="3" onclick="popBalloon(3, this)">
+          <svg viewBox="0 0 64 82" width="100%" height="100%">
+            <path d="M32 62 Q36 72 30 80" stroke="#e08fa5" stroke-width="2" fill="none"/>
+            <ellipse cx="32" cy="30" rx="26" ry="28" fill="#caffbf" stroke="#6cbf69" stroke-width="2"/>
+            <ellipse cx="22" cy="19" rx="5" ry="9" transform="rotate(20 22 19)" fill="rgba(255,255,255,0.45)"/>
+            <text x="32" y="36" text-anchor="middle" fill="#2f5d30" font-size="18" font-weight="800">4</text>
+          </svg>
+        </div>
+        <div class="game-balloon" data-idx="4" onclick="popBalloon(4, this)">
+          <svg viewBox="0 0 64 82" width="100%" height="100%">
+            <path d="M32 62 Q28 72 34 80" stroke="#e08fa5" stroke-width="2" fill="none"/>
+            <ellipse cx="32" cy="30" rx="26" ry="28" fill="#ffc6ff" stroke="#c77dff" stroke-width="2"/>
+            <ellipse cx="22" cy="19" rx="5" ry="9" transform="rotate(20 22 19)" fill="rgba(255,255,255,0.45)"/>
+            <text x="32" y="36" text-anchor="middle" fill="#5a189a" font-size="18" font-weight="800">5</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="pop-message-box" id="pop-message-box">
+        🎈 যেকোনো একটা বেলুন ফাটিয়ে দেখো!
+      </div>
+
+      <div class="row-btns">
+        <button class="btn-primary" onclick="goTo('screen-cards')">Next: Why You're Awesome →</button>
+      </div>
+    </section>
+
+    <!-- Screen 4: Interactive 3D Flip Cards -->
+    <section class="screen" id="screen-cards">
+      <div class="badge">WHY YOU'RE AWESOME</div>
+      <h2>Tap Each Card to Flip!</h2>
+      <p>Ariyan Brother-এর ৩টা স্পেশাল কোয়ালিটি দেখতে কার্ডে ট্যাপ করো।</p>
+
+      <div class="flip-grid">
+        <div class="flip-card" onclick="flipCard(this)">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                <circle cx="18" cy="18" r="15" fill="#ffe0ea" stroke="#ff5c8d" stroke-width="2"/>
+                <path d="M18 11 C15 8 10 10 11 15 C12 19 18 24 18 24 C18 24 24 19 25 15 C26 10 21 8 18 11 Z" fill="#ff5c8d"/>
+              </svg>
+              <span style="margin-top:6px;">Card #1</span>
+            </div>
+            <div class="flip-back">
+              <strong>Supportive Brother</strong>
+              সব সময় পাশে থাকা আর সাহস দেওয়ার জন্য সেরা!
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="flipCard(this)">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                <circle cx="18" cy="18" r="15" fill="#fff3b0" stroke="#e09f3e" stroke-width="2"/>
+                <circle cx="13" cy="15" r="2" fill="#6b4226"/>
+                <circle cx="23" cy="15" r="2" fill="#6b4226"/>
+                <path d="M12 21 Q18 27 24 21" stroke="#6b4226" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+              </svg>
+              <span style="margin-top:6px;">Card #2</span>
+            </div>
+            <div class="flip-back">
+              <strong>Funniest Energy</strong>
+              তোমার আড্ডা আর হাসি পুরো পরিবেশ মাতিয়ে রাখে!
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="flipCard(this)">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                <circle cx="18" cy="18" r="15" fill="#e0f7ff" stroke="#5e8cd6" stroke-width="2"/>
+                <path d="M18 7 L20.8 14.5 L28.5 14.8 L22.4 19.6 L24.5 27 L18 22.8 L11.5 27 L13.6 19.6 L7.5 14.8 L15.2 14.5 Z" fill="#ffb703"/>
+              </svg>
+              <span style="margin-top:6px;">Card #3</span>
+            </div>
+            <div class="flip-back">
+              <strong>Unstoppable Spirit</strong>
+              লক্ষ্যের দিকে এগিয়ে যাওয়ার তোমার জেদ অসাধারণ!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row-btns">
+        <button class="btn-primary" onclick="goTo('screen-cake')">Next: Cake & Secret Wish →</button>
+      </div>
+    </section>
+
+    <!-- Screen 5: Cake & Secret Wish -->
+    <section class="screen" id="screen-cake">
+      <div class="badge">MAKE A WISH</div>
+      <h2>Blow the Candles!</h2>
+      <p id="cake-status">মোমবাতি জ্বলছে — নিচের বাটনে ক্লিক করে উইশ করো।</p>
+
+      <div class="cake-box">
+        <svg id="cake-svg" class="cake-svg" width="160" height="145" viewBox="0 0 160 145" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle class="smoke-puff" cx="60" cy="24" r="6" fill="#d8d2d5"/>
+          <circle class="smoke-puff p2" cx="80" cy="18" r="7" fill="#e5e0e2"/>
+          <circle class="smoke-puff p3" cx="100" cy="24" r="6" fill="#d8d2d5"/>
+
+          <path class="flame" d="M60 14 C55 24 55 30 60 32 C65 30 65 24 60 14 Z" fill="#ffb703"/>
+          <path class="flame" d="M80 9 C75 19 75 26 80 28 C85 26 85 19 80 9 Z" fill="#ff9f1c"/>
+          <path class="flame" d="M100 14 C95 24 95 30 100 32 C105 30 105 24 100 14 Z" fill="#ffb703"/>
+
+          <rect x="56" y="33" width="8" height="24" rx="3" fill="#a0c4ff" stroke="#4a2c38" stroke-width="2"/>
+          <rect x="76" y="29" width="8" height="28" rx="3" fill="#ff9ebb" stroke="#4a2c38" stroke-width="2"/>
+          <rect x="96" y="33" width="8" height="24" rx="3" fill="#caffbf" stroke="#4a2c38" stroke-width="2"/>
+
+          <rect x="40" y="57" width="80" height="30" rx="10" fill="#ffe5ec" stroke="#d989a6" stroke-width="2.5"/>
+          <path d="M40 70 Q50 82 60 70 Q70 82 80 70 Q90 82 100 70 Q110 82 120 70" stroke="#ff5c8d" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+          <rect x="24" y="87" width="112" height="38" rx="12" fill="#ffb3c6" stroke="#d989a6" stroke-width="2.5"/>
+          <path d="M24 102 Q38 114 52 102 Q66 114 80 102 Q94 114 108 102 Q122 114 136 102" stroke="#fff" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+
+          <circle cx="67" cy="112" r="2.6" fill="#4a2c38"/>
+          <circle cx="93" cy="112" r="2.6" fill="#4a2c38"/>
+          <path d="M76 115 Q80 119 84 115" stroke="#4a2c38" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+          <ellipse cx="80" cy="130" rx="68" ry="8" fill="#ffe0ea" stroke="#d989a6" stroke-width="2.5"/>
+        </svg>
+      </div>
+
+      <div class="wish-form">
+        <input type="text" id="secret-wish-input" class="wish-input" placeholder="এখানে তোমার Secret Birthday Wish লেখো..." maxlength="60" />
+        <button class="btn-secondary" type="button" onclick="sendWishToStars()">Send Wish to the Stars ✨</button>
+      </div>
+
+      <div class="row-btns">
+        <button class="btn-primary" onclick="blowCandle()">Blow Candles 🎉</button>
+        <button class="btn-secondary" onclick="goTo('screen-letter')">Read Letter →</button>
+      </div>
+    </section>
+
+    <!-- Screen 6: Final Letter -->
+    <section class="screen" id="screen-letter">
+      <div class="badge">FINAL NOTE</div>
+      <div class="letter-header">
+        <svg width="68" height="72" viewBox="0 0 80 86" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="40,4 26,28 54,28" fill="#ff5c8d" stroke="#4a2c38" stroke-width="2"/>
+          <circle cx="40" cy="5" r="4" fill="#ffd166"/>
+          <line x1="33" y1="18" x2="49" y2="18" stroke="#ffd166" stroke-width="3"/>
+          <circle cx="22" cy="34" r="9" fill="#d49b76" stroke="#8a5a44" stroke-width="2"/>
+          <circle cx="58" cy="34" r="9" fill="#d49b76" stroke="#8a5a44" stroke-width="2"/>
+          <ellipse cx="40" cy="50" rx="22" ry="19" fill="#e6b08a" stroke="#8a5a44" stroke-width="2"/>
+          <g class="eye-blink">
+            <circle cx="32" cy="48" r="2.8" fill="#4a2c38"/>
+            <circle cx="48" cy="48" r="2.8" fill="#4a2c38"/>
+          </g>
+          <ellipse cx="40" cy="55" rx="8" ry="6" fill="#fff5ee"/>
+          <circle cx="40" cy="53" r="2.5" fill="#6b3e2e"/>
+          <path d="M37 57 Q40 60 43 57" stroke="#6b3e2e" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+          <g class="wave-paw">
+            <ellipse cx="66" cy="60" rx="7" ry="9" fill="#e6b08a" stroke="#8a5a44" stroke-width="2"/>
+          </g>
+        </svg>
+        <h2>Happy Birthday,<br>Ariyan Brother!</h2>
+      </div>
+      <div class="letter-box" id="letter-text"></div>
+      <div class="row-btns">
+        <button class="btn-primary" type="button" onclick="launchFireworks()">Launch Fireworks 🎆</button>
+        <button class="btn-secondary" onclick="restart()">Replay ↺</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const CORRECT_PIN = "0101";
+    let currentPin = "";
+    let poppedCount = 0;
+
+    const screenOrder = [
+      "screen-lock",
+      "screen-intro",
+      "screen-balloons",
+      "screen-cards",
+      "screen-cake",
+      "screen-letter"
+    ];
+
+    const balloonWishes = [
+      "Always has the best vibe! 😎✨",
+      "Coolest brother ever! 💙",
+      "Best teammate & friend! 🎮🏆",
+      "Future legend in the making! 🌟",
+      "Keep shining bright, Ariyan! 🎉"
+    ];
+
+    /* Web Audio API Music Box Melody & Sound Effects */
+    let audioCtx = null;
+    let musicPlaying = false;
+    let melodyTimer = null;
+    let noteIndex = 0;
+
+    const hbMelody = [
+      [261.63, 300], [261.63, 180], [293.66, 420], [261.63, 420], [349.23, 420], [329.63, 750],
+      [261.63, 300], [261.63, 180], [293.66, 420], [261.63, 420], [392.00, 420], [349.23, 750],
+      [261.63, 300], [261.63, 180], [523.25, 420], [440.00, 420], [349.23, 420], [329.63, 420], [293.66, 650],
+      [466.16, 300], [466.16, 180], [440.00, 420], [349.23, 420], [392.00, 420], [349.23, 850]
+    ];
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function playChime(freq, durationMs = 260, volume = 0.08) {
+      ensureAudio();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(volume, audioCtx.currentTime + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + durationMs / 1000);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + durationMs / 1000 + 0.02);
+    }
+
+    function playPopSound() {
+      ensureAudio();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(110, audioCtx.currentTime + 0.12);
+      gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.14);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.15);
+    }
+
+    function scheduleNextNote() {
+      if (!musicPlaying) return;
+      const [freq, dur] = hbMelody[noteIndex];
+      playChime(freq * 2, dur * 1.15, 0.045);
+      noteIndex = (noteIndex + 1) % hbMelody.length;
+      melodyTimer = setTimeout(scheduleNextNote, dur + 40);
+    }
+
+    document.getElementById("music-toggle").addEventListener("click", () => {
+      const btn = document.getElementById("music-toggle");
+      musicPlaying = !musicPlaying;
+      if (musicPlaying) {
+        ensureAudio();
+        btn.classList.add("playing");
+        btn.textContent = "🎶 Pause";
+        scheduleNextNote();
+      } else {
+        clearTimeout(melodyTimer);
+        btn.classList.remove("playing");
+        btn.textContent = "🎵 Play";
+      }
+    });
+
+    const fullLetter =
+`Dear Ariyan Brother,
+
+Happy Birthday! 🎉
+একজন ভালো ভাই আর বন্ধু হিসেবে পাশে থাকার জন্য অনেক ধন্যবাদ। সামনের দিনগুলো তোমার জন্য আরও সুন্দর, সুস্থ আর স্মরণীয় হোক।
+
+Keep smiling and stay blessed!
+— With best wishes`;
+
+    function updatePinDots() {
+      const dots = document.querySelectorAll(".pin-dot");
+      dots.forEach((dot, i) => dot.classList.toggle("filled", i < currentPin.length));
+    }
+
+    document.querySelectorAll(".key[data-num]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (currentPin.length >= 4) return;
+        currentPin += btn.dataset.num;
+        document.getElementById("error-msg").textContent = "";
+        updatePinDots();
+
+        if (currentPin.length === 4) {
+          setTimeout(() => {
+            if (currentPin === CORRECT_PIN) {
+              playChime(659.25, 220, 0.09);
+              launchConfetti(90);
+              goTo("screen-intro");
+            } else {
+              document.getElementById("error-msg").textContent = "ভুল পিন! আবার চেষ্টা করো (0101)";
+              const lockScreen = document.getElementById("screen-lock");
+              lockScreen.classList.remove("shake");
+              void lockScreen.offsetWidth;
+              lockScreen.classList.add("shake");
+              currentPin = "";
+              updatePinDots();
+            }
+          }, 180);
+        }
+      });
+    });
+
+    document.getElementById("btn-clear").addEventListener("click", () => {
+      currentPin = "";
+      document.getElementById("error-msg").textContent = "";
+      updatePinDots();
+    });
+
+    document.getElementById("btn-back").addEventListener("click", () => {
+      currentPin = currentPin.slice(0, -1);
+      updatePinDots();
+    });
+
+    const nopeBtn = document.getElementById("btn-nope");
+    function dodgeNope() {
+      const x = (Math.random() - 0.5) * 140;
+      const y = (Math.random() - 0.5) * 70;
+      nopeBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+    nopeBtn.addEventListener("mouseover", dodgeNope);
+    nopeBtn.addEventListener("click", dodgeNope);
+
+    function goTo(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+
+      const idx = screenOrder.indexOf(id);
+      document.querySelectorAll(".progress-dot").forEach((dot, i) => {
+        dot.classList.toggle("active", i === idx);
+        dot.classList.toggle("done", i < idx);
+      });
+
+      if (id === "screen-letter") {
+        typeLetter();
+      }
+    }
+
+    function popBalloon(idx, el) {
+      if (el.classList.contains("popped")) return;
+      el.classList.add("popped");
+      poppedCount++;
+      playPopSound();
+      document.getElementById("pop-counter").textContent = `${poppedCount} / 5 popped`;
+      document.getElementById("pop-message-box").textContent = balloonWishes[idx];
+      launchConfetti(35);
+    }
+
+    function flipCard(card) {
+      card.classList.toggle("flipped");
+      playChime(587.33, 140, 0.05);
+    }
+
+    function sendWishToStars() {
+      const input = document.getElementById("secret-wish-input");
+      const text = input.value.trim() || "May all your dreams come true! ✨";
+      const lantern = document.createElement("div");
+      lantern.className = "floating-lantern";
+      lantern.textContent = `⭐ ${text} ⭐`;
+      document.body.appendChild(lantern);
+      playChime(783.99, 400, 0.08);
+      input.value = "";
+      setTimeout(() => lantern.remove(), 3500);
+    }
+
+    function blowCandle() {
+      const cake = document.getElementById("cake-svg");
+      cake.classList.remove("blown");
+      void cake.offsetWidth;
+      cake.classList.add("blown");
+      document.getElementById("cake-status").textContent = "উইশ পাঠানো হয়ে গেছে! Happy Birthday! 🥳";
+      playChime(523.25, 220, 0.08);
+      setTimeout(() => playChime(659.25, 240, 0.08), 140);
+      setTimeout(() => playChime(783.99, 360, 0.08), 280);
+      launchConfetti(140);
+    }
+
+    function launchFireworks() {
+      playChime(659.25, 220, 0.09);
+      launchConfetti(100);
+      setTimeout(() => launchConfetti(100), 320);
+      setTimeout(() => launchConfetti(120), 650);
+    }
+
+    let typingTimer;
+    function typeLetter() {
+      clearInterval(typingTimer);
+      const target = document.getElementById("letter-text");
+      target.textContent = "";
+      let i = 0;
+      typingTimer = setInterval(() => {
+        target.textContent += fullLetter[i];
+        i++;
+        if (i >= fullLetter.length) clearInterval(typingTimer);
+      }, 28);
+    }
+
+    function restart() {
+      currentPin = "";
+      poppedCount = 0;
+      updatePinDots();
+      document.getElementById("pop-counter").textContent = "0 / 5 popped";
+      document.getElementById("pop-message-box").textContent = "🎈 যেকোনো একটা বেলুন ফাটিয়ে দেখো!";
+      document.querySelectorAll(".game-balloon").forEach(b => b.classList.remove("popped"));
+      document.querySelectorAll(".flip-card").forEach(c => c.classList.remove("flipped"));
+      document.getElementById("cake-svg").classList.remove("blown");
+      document.getElementById("cake-status").textContent = "মোমবাতি জ্বলছে — নিচের বাটনে ক্লিক করে উইশ করো।";
+      goTo("screen-lock");
+    }
+
+    /* Full-screen Confetti & Cute Hearts Canvas Logic */
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    function launchConfetti(count) {
+      const colors = ["#ff5c8d", "#ffd166", "#06d6a0", "#a78bfa", "#ff9ebb"];
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: -10,
+          r: Math.random() * 6 + 3,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vy: Math.random() * 3 + 2,
+          vx: (Math.random() - 0.5) * 3,
+          life: 130,
+          isHeart: Math.random() < 0.25
+        });
+      }
+    }
+
+    function drawHeart(x, y, size, color) {
+      ctx.save();
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(x, y + size / 4);
+      ctx.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + size / 4);
+      ctx.bezierCurveTo(x - size / 2, y + size / 2, x, y + size * 0.75, x, y + size);
+      ctx.bezierCurveTo(x, y + size * 0.75, x + size / 2, y + size / 2, x + size / 2, y + size / 4);
+      ctx.bezierCurveTo(x + size / 2, y, x, y, x, y + size / 4);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => p.life > 0);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life--;
+        if (p.isHeart) {
+          drawHeart(p.x, p.y, p.r * 1.8, p.color);
+        } else {
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x, p.y, p.r, p.r * 0.7);
+        }
+      }
+      requestAnimationFrame(animateConfetti);
+    }
+
+    window.onload = function () {
+      animateConfetti();
+    };
+  </script>
+</body>
+</html>
